@@ -231,7 +231,13 @@ Companion documents:
 
 **Relevant Context.** [Deployment Specification](04-deployment-specification.md); security rules on containers, network, secrets and logging.
 
-**Status.** [-] partly done. `Dockerfile`, `.dockerignore`, `deploy/railgadi.yaml` and `.github/workflows/ci.yml` are written. Not done: no container runtime was available, so the image was not built or scanned and the smoke test was not run. The pipeline has no image build, scan, signing or deploy stages yet, and `deploy/railgadi.yaml` has placeholder image, hostname and TLS secret values. These wait on the open items in section 13 of the deployment specification.
+**Status.** [-] mostly done. `Dockerfile`, `.dockerignore`, `deploy/railgadi.yaml` and `.github/workflows/ci.yml` are written. The image builds, runs as UID 1001 on a read-only root filesystem with all capabilities dropped, and passes the local smoke test (health, security headers, 200 search, 400 for same station and for a date over 90 days, no user input or client address in logs).
+
+**Not done.**
+- The image was built from `registry.access.redhat.com/ubi9/nodejs-22-minimal` (pinned by digest) because `registry.redhat.io` needs a Red Hat login. The `Dockerfile` default still points at `registry.redhat.io`.
+- Smoke test steps that need the platform were not run: HTTPS and the HTTP redirect.
+- No image vulnerability scan, signing or deploy stages in the pipeline, and `deploy/railgadi.yaml` has placeholder image, hostname and TLS secret values. These wait on the open items in section 13 of the deployment specification.
+- The manifests were not applied to a cluster.
 
 ## Risks
 
