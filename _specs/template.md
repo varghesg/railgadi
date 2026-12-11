@@ -24,5 +24,5 @@ figma_component (if used): <figma-component-name>
 - ...
 
 ## Testing Guidelines
-Create a test file(s) in the ./tests folder for the new feature, and create meaningful tests for the following cases, without going too heavy:
+Create a test file(s) in the ./tests folder (create it if it does not exist) for the new feature, and create meaningful tests for the following cases, without going too heavy:
 ...

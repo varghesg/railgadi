@@ -14,11 +14,11 @@ Review ONLY the code changes provided in the diff. Treat the diff as the complet
 
 ## Project Context
 
-This is an airfare search form (Airfare-Lookup), an npm-workspaces monorepo. The UI is in `client/`:
+This is a train search app (railgadi), an npm-workspaces monorepo. The UI is in `client/`:
 - React 19 + Vite, using the Carbon Design System (`@carbon/react`) with SCSS and SCSS Modules
-- Airport fields use Carbon `ComboBox`, dates use Carbon `DatePicker` (typed `dd/mm/yyyy` input and a calendar), and the trip type uses `RadioButtonGroup`
+- Station fields use Carbon `TextInput` or `ComboBox`, dates use Carbon `DatePicker` (typed `dd/mm/yyyy` input and a calendar), and options such as class or quota use `RadioButtonGroup` or `Select`
 - Field errors come from `shared/` validation and are shown through Carbon's `invalid` / `invalidText` props
-- Search status and results are announced through a `role="status"` live region and a `role="alert"` notification
+- Search status and results (train list, seat availability, PNR status, running status) are announced through a `role="status"` live region and a `role="alert"` notification
 - The spec requires: full keyboard use, accessible labels, error announcements, and a layout that adapts to small, medium and large screens
 - End-to-end tests run axe-core (`wcag2a`, `wcag2aa`, `wcag22aa`) in `tests/e2e/`
 
@@ -159,4 +159,4 @@ Structure your findings as follows:
 
 8. **Styling Awareness:** This project uses SCSS Modules on top of Carbon's styles. Note if a custom style could hide or weaken Carbon's focus indicator, error styling, or color contrast. Do not report contrast values you cannot calculate from the diff.
 
-9. **Date and Combobox Widgets:** Carbon's `DatePicker` and `ComboBox` wrap third-party behavior (flatpickr and downshift). Check keyboard access, labels, and that the typed value and the announced value stay the same. Typed text must not be silently rewritten or dropped.
+9. **Date and Combobox Widgets:** Carbon's `DatePicker` and `ComboBox` wrap third-party behavior (flatpickr and downshift). Check keyboard access, labels, and that the typed value and the announced value stay the same. Typed text (station names or codes, PNR numbers, train numbers) must not be silently rewritten or dropped.
