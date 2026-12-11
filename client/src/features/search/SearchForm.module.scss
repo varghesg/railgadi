@@ -1,0 +1,60 @@
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/theme' as *;
+@use '@carbon/react/scss/type' as *;
+@use '@carbon/react/scss/breakpoint' as *;
+
+.grid {
+  padding-inline: 0;
+}
+
+// Lines the swap and search buttons up with the fields, below the field labels.
+.swapColumn,
+.submitColumn {
+  margin-block-start: $spacing-05;
+
+  @include breakpoint(md) {
+    margin-block-start: 0;
+    padding-block-start: $spacing-06;
+  }
+}
+
+.swapColumn {
+  display: flex;
+  justify-content: center;
+}
+
+.submit {
+  inline-size: 100%;
+  max-inline-size: none;
+}
+
+.summary {
+  margin-block-end: $spacing-06;
+  padding: $spacing-05;
+  border-inline-start: 4px solid $support-error;
+  background: $layer-01;
+
+  &:focus {
+    outline: 2px solid $focus;
+    outline-offset: 2px;
+  }
+}
+
+.summaryTitle {
+  @include type-style('heading-compact-01');
+
+  margin-block-end: $spacing-03;
+}
+
+.summaryList {
+  @include type-style('body-compact-01');
+
+  padding-inline-start: $spacing-05;
+  list-style: disc;
+
+  // WCAG 2.2 target size: each link is at least 24 px tall with room around it.
+  a {
+    display: inline-block;
+    padding-block: $spacing-02;
+  }
+}

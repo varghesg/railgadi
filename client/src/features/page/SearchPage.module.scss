@@ -1,0 +1,23 @@
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/type' as *;
+
+.page {
+  padding-block: $spacing-07;
+}
+
+.title {
+  @include type-style('heading-05');
+
+  margin-block-end: $spacing-03;
+}
+
+.intro {
+  @include type-style('body-02');
+
+  margin-block-end: $spacing-06;
+}
+
+.filters,
+.results {
+  margin-block-start: $spacing-07;
+}

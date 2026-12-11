@@ -1,0 +1,16 @@
+.git
+.github
+.bob
+node_modules
+**/node_modules
+**/dist
+.env
+.env.*
+tests
+_specs
+docs
+agents
+deploy
+test-results
+playwright-report
+coverage

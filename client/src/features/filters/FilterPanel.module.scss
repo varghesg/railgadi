@@ -1,0 +1,16 @@
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/type' as *;
+
+.panel {
+  margin-block-end: $spacing-06;
+}
+
+.heading {
+  @include type-style('heading-03');
+
+  margin-block-end: $spacing-05;
+}
+
+.group {
+  margin-block-end: $spacing-05;
+}

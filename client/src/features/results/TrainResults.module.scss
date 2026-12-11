@@ -1,0 +1,49 @@
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/theme' as *;
+@use '@carbon/react/scss/type' as *;
+
+.heading {
+  @include type-style('heading-04');
+
+  margin-block-end: $spacing-05;
+
+  &:focus {
+    outline: 2px solid $focus;
+    outline-offset: 2px;
+  }
+}
+
+.skeleton {
+  display: grid;
+  gap: $spacing-06;
+}
+
+.count {
+  @include type-style('body-compact-01');
+
+  margin-block-end: $spacing-05;
+  color: $text-secondary;
+}
+
+.list {
+  display: grid;
+  gap: $spacing-05;
+  padding: 0;
+  list-style: none;
+}
+
+// Skips drawing off-screen cards, which keeps long lists responsive.
+.item {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 12rem;
+}
+
+.stateTitle {
+  @include type-style('heading-03');
+
+  margin-block-end: $spacing-03;
+}
+
+.stateAction {
+  margin-block-start: $spacing-05;
+}

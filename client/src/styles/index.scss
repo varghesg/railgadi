@@ -1,0 +1,4 @@
+// Plex fonts load from the Carbon CDN, which the server's content security policy allows.
+@use '@carbon/react' with (
+  $use-akamai-cdn: true
+);
