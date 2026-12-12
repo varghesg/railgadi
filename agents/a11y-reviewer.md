@@ -33,7 +33,7 @@ For each change in the diff, evaluate against these criteria:
 - Proper document structure and landmarks
 - Lists used for list content, tables for tabular data
 
-### ARIA Implementation
+### ARIA (Accessible Rich Internet Applications) Implementation
 - ARIA roles used only when native semantics are insufficient
 - Required ARIA attributes present and correctly valued
 - ARIA states reflect actual component state
